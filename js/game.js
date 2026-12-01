@@ -110,7 +110,10 @@
     roadster: '<path d="M3 17 L5 12 L13 11 L20 8 L27 8 L33 12 L45 13 L45 17 Z"/><path class="glass" d="M20 9 L27 9 L30 12 L17 12 Z"/>',
     gullwing: '<path d="M3 17 L5 13 L12 12 L16 5 L20 5 L23 12 L25 12 L28 5 L32 5 L36 12 L45 13 L45 17 Z"/><path class="glass" d="M17 6 L19 6 L21 12 L15 12 Z"/><path class="glass" d="M29 6 L31 6 L35 12 L27 12 Z"/>',
     gt: '<path d="M3 17 L4 12 L17 11 L25 7 L36 8 L44 13 L45 17 Z"/><path class="glass" d="M26 9 L34 9 L39 12 L24 12 Z"/>',
-    wagon: '<path d="M3 17 L3 8 L9 7 L12 4 L36 4 L41 8 L45 9 L45 17 Z"/><path class="glass" d="M14 6 L34 6 L38 9 L13 9 Z"/><path class="glass" d="M38 6 L41 9 L38 9 Z"/>'
+    wagon: '<path d="M3 17 L3 8 L9 7 L12 4 L36 4 L41 8 L45 9 L45 17 Z"/><path class="glass" d="M14 6 L34 6 L38 9 L13 9 Z"/><path class="glass" d="M38 6 L41 9 L38 9 Z"/>',
+    coupe: '<path d="M3 17 L5 12 L13 11 L20 8 L31 8 L38 11 L45 12 L45 17 Z"/><path class="glass" d="M20 9 L31 9 L35 12 L17 12 Z"/>',
+    van: '<path d="M3 17 L3 6 L10 5 L12 3 L36 3 L40 5 L45 6 L45 17 Z"/><path class="glass" d="M14 6 L34 6 L38 9 L13 9 Z"/><circle cx="8" cy="11" r="2.4" class="spare"/><circle cx="40" cy="11" r="2.4" class="spare"/>',
+    liftback: '<path d="M3 17 L5 12 L13 11 L20 8 L31 8 L38 11 L45 12 L45 17 Z"/><path class="glass" d="M20 9 L31 9 L35 12 L17 12 Z"/><path class="glass" d="M20 12 L31 12 L35 14 L17 14 Z"/>'
   };
 
   function carSVG(shape, color, cls) {

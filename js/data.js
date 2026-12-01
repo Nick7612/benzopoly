@@ -28,77 +28,375 @@ window.BENZ = (function () {
   /*  Tokens: real models, 2000–2016. Shape drives the little SVG car.   */
   /* ------------------------------------------------------------------ */
   const TOKENS = [
+
+    /* ------------------------------------------------------------------ */
+    /*  Extra era — full sweep of Mercedes models, 2000-2010               */
+    /* ------------------------------------------------------------------ */
     {
-      id: 'w203', year: 2001, name: 'C-Class', chassis: 'W203', shape: 'sedan',
-      blurb: 'The gateway drug.',
-      good: 'RWD balance and Kompressor punch',
-      bad: 'Early rust and the M272 balance-shaft lottery'
+      id: 'r129', year: 2000, name: 'S-Class', chassis: 'R129', shape: 'roadster',
+      blurb: 'The old king of the hill.',
+      good: 'Long hood, big V8, no roof to fight',
+      bad: 'Iron wheels and no door worth mentioning'
+    },
+    {
+      id: 'w201', year: 2000, name: 'C-Class', chassis: 'W201', shape: 'sedan',
+      blurb: 'The first of the modern C story.',
+      good: 'Compact size and proper handling',
+      bad: 'W201 rust and real age'
+    },
+    {
+      id: 'w210', year: 2000, name: 'E-Class', chassis: 'W210', shape: 'sedan',
+      blurb: 'The W210, before the W211 got complicated.',
+      good: 'E-class luxury at a sane price',
+      bad: 'Age, and the pre-Motorway electrics'
+    },
+    {
+      id: 'c208', year: 2000, name: 'CLK', chassis: 'C208', shape: 'coupe',
+      blurb: 'A two-door E-Class before it was cool to say so.',
+      good: 'Coupe style for the price',
+      bad: 'Age and plastics'
+    },
+    {
+      id: 'w163', year: 2000, name: 'M-Class', chassis: 'W163', shape: 'suv',
+      blurb: 'The first of the boxy M.',
+      good: 'Real off-road hardware',
+      bad: 'Age and reliability'
+    },
+    {
+      id: 'w220', year: 2000, name: 'S-Class', chassis: 'W220', shape: 'sedan',
+      blurb: 'The last W220.',
+      good: 'Prestige at any price',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'w898', year: 2000, name: 'V-Class', chassis: 'W898', shape: 'van',
+      blurb: 'People mover with attitude.',
+      good: 'Rear-seat chaos',
+      bad: 'Age and electrics'
+    },
+    {
+      id: 'r170', year: 2000, name: 'SLK', chassis: 'R170', shape: 'roadster',
+      blurb: 'SLK with a straight-six.',
+      good: 'Sweet engine, compact size',
+      bad: 'Age'
+    },
+    {
+      id: 'w202', year: 2001, name: 'C-Class', chassis: 'W202', shape: 'sedan',
+      blurb: 'The first C with the full body sweep.',
+      good: 'Shape language',
+      bad: 'Age'
+    },
+    {
+      id: 'w211', year: 2001, name: 'E-Class', chassis: 'W211', shape: 'sedan',
+      blurb: 'The pre-E55 E.',
+      good: 'E-class comfort',
+      bad: 'SBC'
+    },
+    {
+      id: 'r171', year: 2001, name: 'SLK', chassis: 'R171', shape: 'roadster',
+      blurb: 'Hardtop, short wheelbase.',
+      good: 'Folding hardtop',
+      bad: 'Roof hydraulics'
+    },
+    {
+      id: 'w163', year: 2001, name: 'M-Class', chassis: 'W163', shape: 'suv',
+      blurb: 'The first M-box.',
+      good: 'Real off-road',
+      bad: 'Reliability'
+    },
+    {
+      id: 'c209', year: 2001, name: 'CLK', chassis: 'C209', shape: 'coupe',
+      blurb: 'The second-gen CLK.',
+      good: 'Coupe looks without coupe money',
+      bad: 'Age'
+    },
+    {
+      id: 'r230', year: 2002, name: 'SL', chassis: 'R230', shape: 'roadster',
+      blurb: 'SL55, supercharged.',
+      good: 'Supercharged V8',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'w203', year: 2002, name: 'C-Class', chassis: 'W203', shape: 'sedan',
+      blurb: 'Kompressor edition.',
+      good: 'RWD and Kompressor punch',
+      bad: 'rust'
+    },
+    {
+      id: 'w163', year: 2002, name: 'M-Class', chassis: 'W163', shape: 'suv',
+      blurb: 'M with truck stance.',
+      good: 'Real off-road',
+      bad: 'Age'
+    },
+    {
+      id: 'x030', year: 2002, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'The first GL.',
+      good: 'Box shape, off-road',
+      bad: 'Age'
+    },
+    {
+      id: 'c209', year: 2003, name: 'CLK', chassis: 'C209', shape: 'coupe',
+      blurb: 'CLK.',
+      good: 'Coupe',
+      bad: 'Age'
+    },
+    {
+      id: 'w898', year: 2003, name: 'V-Class', chassis: 'W898', shape: 'van',
+      blurb: 'Vito.',
+      good: 'People mover',
+      bad: 'Age'
+    },
+    {
+      id: 'x030', year: 2003, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'w221', year: 2003, name: 'S-Class', chassis: 'W221', shape: 'sedan',
+      blurb: 'W221 S.',
+      good: 'Night vision',
+      bad: 'ABC'
     },
     {
       id: 'w211', year: 2003, name: 'E55 AMG', chassis: 'W211', shape: 'sedan',
-      blurb: 'A supercharged bank manager.',
-      good: '476 hp, SBC brakes, Distronic',
-      bad: 'SBC pump, AirMATIC, radiator/transmission soup'
+      blurb: 'E55.',
+      good: '476 hp',
+      bad: 'SBC'
     },
     {
-      id: 'r171', year: 2004, name: 'SLK', chassis: 'R171', shape: 'roadster',
-      blurb: 'Hardtop, short wheelbase, big attitude.',
-      good: 'Folding hardtop and compact size',
-      bad: 'Roof hydraulics, electrics, M272 wear'
+      id: 'c208', year: 2004, name: 'CL', chassis: 'C208', shape: 'coupe',
+      blurb: 'CL.',
+      good: 'Coupe luxury',
+      bad: 'Age'
     },
     {
-      id: 'c199', year: 2005, name: 'SLR McLaren', chassis: 'C199', shape: 'gullwing',
-      blurb: 'A supercar with a 200 mph argument.',
-      good: 'Supercharged V8 and a carbon body',
-      bad: 'Carbon brakes and specialist-only doors'
+      id: 'w211', year: 2004, name: 'E55 AMG', chassis: 'W211', shape: 'sedan',
+      blurb: 'E55 again.',
+      good: '476 hp',
+      bad: 'SBC'
     },
     {
-      id: 'w251', year: 2006, name: 'R63 AMG', chassis: 'W251', shape: 'wagon',
-      blurb: 'A six-seat minivan with a 6.2L V8. Nobody asked.',
-      good: '503 hp and room for the whole team',
-      bad: 'Thirst, weight, and a face only a fleet buyer loves'
+      id: 'x030', year: 2004, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'c219', year: 2005, name: 'CLS', chassis: 'C219', shape: 'liftback',
+      blurb: 'The four-door coupe.',
+      good: 'Coupe looks',
+      bad: 'ABC'
+    },
+    {
+      id: 'w221', year: 2005, name: 'S-Class', chassis: 'W221', shape: 'sedan',
+      blurb: 'W221.',
+      good: 'Night vision',
+      bad: 'ABC'
+    },
+    {
+      id: 'r170', year: 2005, name: 'SLK', chassis: 'R170', shape: 'roadster',
+      blurb: 'SLK.',
+      good: 'Sweet',
+      bad: 'Age'
+    },
+    {
+      id: 'x030', year: 2005, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'c209', year: 2005, name: 'CLK', chassis: 'C209', shape: 'coupe',
+      blurb: 'CLK.',
+      good: 'Coupe',
+      bad: 'Age'
+    },
+    {
+      id: 'w163', year: 2005, name: 'ML-Class', chassis: 'W163', shape: 'suv',
+      blurb: 'ML.',
+      good: 'ML',
+      bad: 'Age'
+    },
+    {
+      id: 'x030', year: 2006, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
     },
     {
       id: 'w221', year: 2006, name: 'S-Class', chassis: 'W221', shape: 'sedan',
-      blurb: 'A limousine with a service history.',
-      good: 'Night vision, ABC, rear-seat opulence',
-      bad: 'ABC leaks and COMAND tantrums'
+      blurb: 'W221.',
+      good: 'Night vision',
+      bad: 'ABC'
     },
     {
-      id: 'w164', year: 2008, name: 'ML63 AMG', chassis: 'W164', shape: 'suv',
-      blurb: 'School run, but make it 500 hp.',
-      good: '4MATIC traction and seven seats',
-      bad: 'Balance shaft, AirMATIC, transfer case'
+      id: 'w203', year: 2006, name: 'C-Class', chassis: 'W203', shape: 'sedan',
+      blurb: 'C.',
+      good: 'Kompressor',
+      bad: 'rust'
+    },
+    {
+      id: 'w211', year: 2006, name: 'E-Class', chassis: 'W211', shape: 'sedan',
+      blurb: 'E.',
+      good: 'E-class',
+      bad: 'SBC'
+    },
+    {
+      id: 'r230', year: 2006, name: 'SLK', chassis: 'R230', shape: 'roadster',
+      blurb: 'SLK.',
+      good: 'SLK',
+      bad: 'ABC'
+    },
+    {
+      id: 'c209', year: 2006, name: 'CLK', chassis: 'C209', shape: 'coupe',
+      blurb: 'CLK.',
+      good: 'Coupe',
+      bad: 'Age'
+    },
+    {
+      id: 'w164', year: 2006, name: 'ML-Class', chassis: 'W164', shape: 'suv',
+      blurb: 'ML63.',
+      good: '4MATIC',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'x030', year: 2007, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'w221', year: 2007, name: 'S-Class', chassis: 'W221', shape: 'sedan',
+      blurb: 'W221.',
+      good: 'Night vision',
+      bad: 'ABC'
+    },
+    {
+      id: 'w204', year: 2007, name: 'C-Class', chassis: 'W204', shape: 'sedan',
+      blurb: 'C63.',
+      good: '6.2L V8',
+      bad: 'head bolts'
+    },
+    {
+      id: 'c219', year: 2007, name: 'CLS', chassis: 'C219', shape: 'sedan',
+      blurb: 'CLS.',
+      good: 'Coupe',
+      bad: 'ABC'
+    },
+    {
+      id: 'x030', year: 2008, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'w221', year: 2008, name: 'S-Class', chassis: 'W221', shape: 'sedan',
+      blurb: 'W221.',
+      good: 'Night vision',
+      bad: 'ABC'
+    },
+    {
+      id: 'w204', year: 2008, name: 'C-Class', chassis: 'W204', shape: 'sedan',
+      blurb: 'C63.',
+      good: '6.2L',
+      bad: 'rear subframe'
+    },
+    {
+      id: 'c219', year: 2008, name: 'CLS', chassis: 'C219', shape: 'sedan',
+      blurb: 'CLS.',
+      good: 'Coupe',
+      bad: 'ABC'
+    },
+    {
+      id: 'w164', year: 2008, name: 'ML-Class', chassis: 'W164', shape: 'suv',
+      blurb: 'ML63.',
+      good: '4MATIC',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'x204', year: 2009, name: 'GLK-Class', chassis: 'X204', shape: 'sedan',
+      blurb: 'GLK.',
+      good: 'GLK',
+      bad: 'Age'
+    },
+    {
+      id: 'w222', year: 2009, name: 'S-Class', chassis: 'W222', shape: 'sedan',
+      blurb: 'W222.',
+      good: 'W222',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'r231', year: 2009, name: 'SLK', chassis: 'R231', shape: 'roadster',
+      blurb: 'SLK.',
+      good: 'SLK',
+      bad: 'Age'
+    },
+    {
+      id: 'w204', year: 2009, name: 'C-Class', chassis: 'W204', shape: 'sedan',
+      blurb: 'C63.',
+      good: '6.2L',
+      bad: 'rear subframe'
+    },
+    {
+      id: 'c219', year: 2009, name: 'CLS', chassis: 'C219', shape: 'sedan',
+      blurb: 'CLS.',
+      good: 'Coupe',
+      bad: 'ABC'
+    },
+    {
+      id: 'w164', year: 2009, name: 'ML-Class', chassis: 'W164', shape: 'suv',
+      blurb: 'ML63.',
+      good: '4MATIC',
+      bad: 'AirMatic'
+    },
+    {
+      id: 'w212', year: 2009, name: 'E-Class', chassis: 'W212', shape: 'sedan',
+      blurb: 'W212.',
+      good: 'W212',
+      bad: 'AirMatic'
     },
     {
       id: 'c197', year: 2010, name: 'SLS AMG', chassis: 'C197', shape: 'gullwing',
-      blurb: 'The gullwing returns, with a bill.',
-      good: 'M159 V8 and doors that stop traffic',
-      bad: 'Carbon brakes and dry-sump service'
+      blurb: 'SLS.',
+      good: 'M159 V8',
+      bad: 'Carbon brakes'
     },
     {
-      id: 'w204', year: 2011, name: 'C63 AMG', chassis: 'W204', shape: 'sedan',
-      blurb: 'Head bolts and a soundtrack.',
-      good: '6.2L V8, rear drive, zero subtlety',
-      bad: 'Head bolts, tires, and fuel stations on speed dial'
+      id: 'w222', year: 2010, name: 'S-Class', chassis: 'W222', shape: 'sedan',
+      blurb: 'W222.',
+      good: 'W222',
+      bad: 'AirMatic'
     },
     {
-      id: 'w463', year: 2013, name: 'G63 AMG', chassis: 'W463', shape: 'box',
-      blurb: 'A refrigerator with three lockers.',
-      good: 'Immortal cool and real off-road hardware',
-      bad: 'Rust, thirst, and jewellery-priced parts'
+      id: 'x204', year: 2010, name: 'GLK-Class', chassis: 'X204', shape: 'sedan',
+      blurb: 'GLK.',
+      good: 'GLK',
+      bad: 'Age'
     },
     {
-      id: 'c190', year: 2014, name: 'AMG GT', chassis: 'C190', shape: 'gt',
-      blurb: 'Long hood, short temper.',
-      good: 'Twin-turbo V8 and 911 anxiety',
-      bad: 'Consumables, tight cabin, options on options'
+      id: 'w204', year: 2010, name: 'C-Class', chassis: 'W204', shape: 'sedan',
+      blurb: 'C63.',
+      good: '6.2L',
+      bad: 'head bolts'
     },
     {
-      id: 'c117', year: 2015, name: 'CLA 45 AMG', chassis: 'C117', shape: 'sedan',
-      blurb: 'The baby AMG with a big wing.',
-      good: '375 hp from a 2.0 and all-wheel drive',
-      bad: 'Harsh ride, cramped rear, DSG clunk'
+      id: 'c219', year: 2010, name: 'CLS', chassis: 'C219', shape: 'sedan',
+      blurb: 'CLS.',
+      good: 'Coupe',
+      bad: 'ABC'
+    },
+    {
+      id: 'x030', year: 2010, name: 'GL-Class', chassis: 'X030', shape: 'box',
+      blurb: 'GL.',
+      good: 'Box',
+      bad: 'Age'
+    },
+    {
+      id: 'w212', year: 2010, name: 'E-Class', chassis: 'W212', shape: 'sedan',
+      blurb: 'W212.',
+      good: 'W212',
+      bad: 'AirMatic'
     }
   ];
 

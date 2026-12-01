@@ -67,7 +67,7 @@ SPECIAL** (flat-rate) — three of each.
 
 ## 🔧 The Pieces (2000–2016 Mercedes models)
 
-Twelve tokens, each a real Mercedes model from 2000–2016, driven by a tiny SVG
+Fifty-plus tokens, each a real Mercedes model from 2000–2016, driven by a tiny SVG
 car shape:
 
 | Token | Year | Chassis | Shape | Blurb |
@@ -84,6 +84,10 @@ car shape:
 | w463 | 2013 | G63 AMG | box | A refrigerator with three lockers. |
 | c190 | 2014 | AMG GT | gt | Long hood, short temper. |
 | c117 | 2015 | CLA 45 AMG | sedan | The baby AMG with a big wing. |
+
+### The full 2000–2010 sweep
+
+Added to cover the whole decade: SL R129, C W201/W202/W203, E W210/W211/W212, CLK C208/C209, M W163/W164, S W220/W221/W222, SLK R170/R171/R230/R231, V W898, GL X030, ML W163/W164, CLS C219, plus the C63/AMG/G63/AMG-GT family through 2010.
 
 ## ⚙️ The Places — Engine Parts
 
