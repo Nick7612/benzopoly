@@ -828,9 +828,9 @@
     else if (state.modal.type === 'manage') inner = manageHTML();
     else inner = overHTML();
     const over = state.modal.type === 'over';
-    let footer = '<button class="btn btn--ghost btn--block" data-action="close-modal">' + (over ? 'GIVE UP THE KEYS' : 'CLOSE') + '</button>';
+    let footer = '<button class="btn btn--ghost btn--block" data-action="close">' + (over ? 'GIVE UP THE KEYS' : 'CLOSE') + '</button>';
     if (over) footer = '<button class="btn btn--gold btn--block" data-action="new-game">PLAY AGAIN</button>';
-    return '<div class="overlay"><div class="modal">' + '<button class="modal__x" data-action="close-modal" aria-label="Close">✕</button>' + inner + footer + '</div></div>';
+    return '<div class="overlay" data-action="close-modal"><div class="modal">' + '<button class="modal__x" data-action="close" aria-label="Close">✕</button>' + inner + footer + '</div></div>';
   }
 
   function buyPromptHTML() {
@@ -863,6 +863,7 @@
       case 'new-game': state.screen = 'setup'; state.modal = null; state.pending = null; state.over = null; state.players = []; render(); break;
       case 'rules': state.modal = { type: 'rules' }; render(); break;
       case 'close-modal': state.modal = null; render(); break;
+      case 'close': state.modal = null; render(); break;
       case 'sound': state.sound = !state.sound; render(); break;
       case 'roll': doRoll(); break;
       case 'end-turn': endTurn(); break;
@@ -882,9 +883,14 @@
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
     if (!el) return;
-    if (el.dataset.action === 'close-modal' && e.target.closest('.modal')) return;
+    const action = el.dataset.action;
+    if (action === 'close') { handleAction('close', null, el); return; }
+    if (action === 'close-modal') {
+      if (e.target.closest('.modal')) return;
+      handleAction('close-modal', null, el); return;
+    }
     Sound.click();
-    handleAction(el.dataset.action, el.dataset.i == null ? null : Number(el.dataset.i), el);
+    handleAction(action, el.dataset.i == null ? null : Number(el.dataset.i), el);
   });
   document.addEventListener('input', onInput);
   document.addEventListener('change', onInput);
